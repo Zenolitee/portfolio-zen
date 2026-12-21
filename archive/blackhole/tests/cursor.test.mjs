@@ -30,11 +30,3 @@ test('angular speed grows as the radius shrinks, capped at 4x', () => {
   assert.equal(angularSpeed(1, 80, 1), 4);
 });
 
-test('every page loads the cursor script', () => {
-  const pages = [
-    ...readdirSync(root).filter(f => f.endsWith('.html')),
-    ...readdirSync(join(root, 'projects')).filter(f => f.endsWith('.html')).map(f => `projects/${f}`),
-    ...readdirSync(join(root, '_templates')).map(f => `_templates/${f}`),
-  ];
-  for (const page of pages) assert.match(readFileSync(join(root, page), 'utf8'), /<script type="module" src="[^"]*js\/cursor\.js"><\/script>/, page);
-});

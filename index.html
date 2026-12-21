@@ -3,29 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zenolite</title>
-  <meta name="description" content="Zenolite builds small, sharp tools for the web.">
-  <meta name="theme-color" content="#0b0b0c">
+  <title>Zen</title>
+  <meta name="description" content="Zen builds small, sharp tools for the web.">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
-  <script type="module" src="js/cursor.js"></script>
-  <script type="module" src="js/blackhole.js"></script>
-  <script type="module" src="js/trail.js"></script>
-  <script type="module" src="js/stars.js"></script>
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="js/bonsai.js"></script>
+  <!-- The previous home page, an ASCII black hole, is kept working in archive/blackhole/. -->
 </head>
 <body>
-  <main class="landing" data-trail>
-    <h1 class="visually-hidden">Zenolite — portfolio</h1>
-    <canvas class="stars" aria-hidden="true"></canvas>
-    <pre id="blackhole" class="blackhole" aria-hidden="true"></pre>
-    <p class="identity" data-trail-ignore>Zenolite</p>
+  <header class="home-head">
+    <h1><a class="handle" href="https://github.com/Zenolitee" aria-label="Zen, on GitHub"><span>Zen</span><span>0xf4</span></a></h1>
     <nav aria-label="Site">
-      <a class="corner corner--tl" href="about.html">About<span aria-hidden="true">↗</span></a>
-      <a class="corner corner--tr" href="projects/index.html">Projects<span aria-hidden="true">↗</span></a>
-      <a class="corner corner--bl" href="notes.html">Notes<span aria-hidden="true">↗</span></a>
-      <a class="corner corner--br" href="contact.html">Contact<span aria-hidden="true">↗</span></a>
+      <a href="about.html">About</a>
+      <a href="projects/index.html">Projects</a>
+      <a href="notes.html">Notes</a>
+      <a href="contact.html">Contact</a>
     </nav>
-    <p class="copyright" data-trail-ignore>© 2026 Zenolite</p>
+  </header>
+  <main>
+    <div class="tree">
+      <canvas aria-hidden="true"></canvas>
+      <a class="branch branch--left" href="projects/index.html#athena" data-id="athena" style="--d: 0.2s"><b>Athena</b><span>Guild signups, rosters and stats in Discord</span></a>
+      <a class="branch branch--left" href="projects/index.html#seer" data-id="seer" style="--d: 0.42s"><b>Seer</b><span>Records wars for Athena, so it grows from its branch</span></a>
+      <a class="branch" href="projects/index.html#agent-presence" data-id="agent-presence" style="--d: 1.08s"><b>AgentPresence</b><span>Your AI coding agent as a Discord status</span></a>
+      <a class="branch" href="projects/index.html#asciify-ps" data-id="asciify-ps" style="--d: 0.86s"><b>asciify-ps</b><span>Turns images into coloured ASCII</span></a>
+      <a class="branch" href="projects/index.html#relicore" data-id="relicore" style="--d: 0.64s"><b>ReliCore</b><span>Guess where and when an artifact was made</span></a>
+    </div>
   </main>
 </body>
 </html>

@@ -12,13 +12,13 @@ const sitePages = [
   ...readdirSync(join(root, '_templates')).map(f => `_templates/${f}`),
 ];
 
-test('the display name is "Zenolite" everywhere (the GitHub handle stays in URLs only)', () => {
+test('the display name is "Zen" everywhere (the GitHub handle stays in URLs only)', () => {
   for (const page of sitePages) {
     // drop URLs and URL-like link text: github.com/Zenolitee..., zenolitee.github.io/...
     const text = read(page).replace(/(https?:\/\/)?[\w.-]*github\.(com|io)[^\s"<]*/gi, '');
-    assert.doesNotMatch(text, /Zenolitee/i, `${page} still shows "Zenolitee"`);
+    assert.doesNotMatch(text, /Zenolite(?!00)/i, `${page} still shows "Zenolite"`);
   }
-  assert.match(read('index.html'), /<p class="identity"[^>]*>Zenolite<\/p>/);
+  assert.match(read('index.html'), /<a class="handle" href="https:\/\/github\.com\/Zenolitee"[^>]*><span>Zen<\/span><span>0xf4<\/span>/);
 });
 
 test('projects without footage show a still image on their detail page, not a video', () => {

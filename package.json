@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "readme-svg": "node tools/render-readme-svg.mjs",
+    "test:archive": "node --test archive/blackhole/tests/*.test.mjs",
     "check-links": "node tools/check-links.mjs"
   }
 }
