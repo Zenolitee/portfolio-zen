@@ -1,0 +1,83 @@
+#mugen{--accent:#000;--dust:#595959;--hair:#ccc;background:#fff;color:#222;min-height:100svh;display:flex;flex-direction:column}
+#mugen :focus-visible{outline-color:var(--accent)}
+#mugen button,#mugen input{font:inherit;color:inherit;background:none;border:0;border-radius:0;cursor:pointer;min-height:44px;padding:0}
+#mugen a{text-decoration:none}
+#mugen :is(button:hover,a:hover,[aria-pressed=true],.action){color:var(--accent)}
+#mugen button:disabled{opacity:.5;cursor:default}
+.m-bar,.m-title,.m-row,.m-tabs{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.m-bar,.m-row{justify-content:space-between}
+.m-bar{padding:6px 4vw;color:var(--dust);font-size:15px}
+.m-small,#notice,.m-sample{font:13px/1.65 var(--mono);color:var(--dust)}
+.m-layout{position:relative;isolation:isolate;display:grid;place-items:center;flex:1;padding:130px 0}
+#mugen{position:relative;isolation:isolate}
+#mugen .m-bar{position:relative;z-index:1}
+#mugen .m-bar>*{background:#fff}
+.m-layout{padding:220px 0 92px}
+.m-panel{width:min(412px,calc(100% - 128px));text-align:center}
+.m-tabs,.m-title{justify-content:center}
+.m-title h2{font-size:clamp(40px,6vw,68px);font-weight:500;letter-spacing:-.045em;line-height:1.2;margin:0}
+.m-panel p{margin:12px 0}
+.m-tabs{margin:14px 0 20px;gap:28px;border-bottom:1px solid var(--hair)}
+#mugen .m-tabs [aria-pressed=true]{box-shadow:0 1px var(--accent)}
+#view{min-height:110px}
+#mugen input{cursor:text;width:100%;min-width:0;flex:1;font:16px var(--mono)}
+#mugen input::placeholder{color:#707070}
+.m-field{border-bottom:1px solid #777;display:flex;gap:10px;margin-top:10px}
+.m-page canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.m-page{position:relative;white-space:break-spaces;overflow-wrap:anywhere;font:14px/1.55 var(--mono);color:#555;text-align:left}
+.m-page mark{background:#000;color:#fff}
+#notice{color:var(--accent);overflow-wrap:anywhere}
+.m-sample{font-size:24px;white-space:pre}
+#notice:empty{display:none}
+#view label{display:block;text-align:left;font-size:14px;color:var(--dust)}
+#view form{text-align:left}
+#view .m-row{gap:8px}
+#view .m-row button{font-size:14px}
+@media(max-width:620px){
+ .m-panel{width:calc(100% - 88px);max-width:360px}
+ .m-layout{padding:166px 0 70px}
+ .m-tabs{gap:16px;font-size:15px}
+ .m-bar{font-size:14px}
+ .m-small{font-size:11px}
+ .m-page{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+#mugen :is(button,a):hover{text-decoration:underline;text-underline-offset:4px}
+#mugen .m-tabs button[aria-pressed=false]{color:var(--dust)}
+.m-title{gap:20px}
+.m-title h2{letter-spacing:-.06em}
+.m-panel>p:first-of-type{font-style:italic;color:#555;margin:8px 0 22px}
+.m-tabs{justify-content:space-around;gap:0}
+.m-field{margin-top:0}
+#view label{font-family:var(--mono);font-size:12px}
+
+#arbor{position:absolute;inset:auto 0 0;z-index:-1;pointer-events:none;overflow:hidden;user-select:none;font:600 12px/13px var(--mono)}
+#arbor pre{position:absolute;inset:0;margin:0;white-space:pre;text-align:center;font:inherit}
+#arbor .far{color:#b4b4b4}
+#arbor .middle{color:#666}
+#arbor .near{color:#222}
+.m-panel{position:relative}
+.m-bar>*{padding-inline:5px}
+@media(max-width:620px){#arbor{font-size:11px;line-height:12px}}
+@media(prefers-reduced-motion:no-preference){
+ #arbor.growing{animation:sprout 1.35s cubic-bezier(.25,.55,.3,1) both}
+ @keyframes sprout{from{clip-path:inset(0 0 calc(100% - var(--bridge,0px)))}to{clip-path:inset(0)}}
+}
+#view #actions ~ form{margin-top:24px}
+#full-address{overflow-wrap:anywhere;text-align:left;margin:0 0 16px;user-select:all}
+#view #location{font:12px var(--mono);color:#555}
+#mugen:has(#trials:not([hidden])) .m-layout{flex:none;min-height:78svh}
+#trials{margin:0 4vw;padding:16px 0;border-block:1px solid var(--hair)}
+#trials h3{margin:0;font-size:20px;font-weight:500}
+#samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--width)),1fr));gap:6px 0;margin:20px 0;font:14px/1.65 var(--mono);color:#777}
+#samples span{text-align:center;overflow-wrap:anywhere}
+#target,.m-sample{overflow-wrap:anywhere;white-space:break-spaces}
+#samples{max-height:48svh;overflow:auto;min-width:0}
+#trials{min-width:0}
+#samples .prefix{color:#111;font-weight:bold}
+#samples .hit{color:white;background:black}
+#samples .selected{outline:1px solid #111;color:#111}
+#jump{display:flex;border-bottom:1px solid #aaa;max-width:100%}
+#mugen #attempt{width:15ch;font-size:14px}
+#trials button:disabled{cursor:default;opacity:.4}
+@media(max-width:600px){#samples{font-size:12px;max-height:44svh;overflow:auto}}
